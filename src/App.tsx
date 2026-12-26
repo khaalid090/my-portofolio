@@ -190,7 +190,7 @@ export default function App() {
       <main id="top" className="flex-1">
         {/* 1. HERO SECTION */}
         <section className="border-b border-light-outline-variant bg-light-surface">
-          <div className="w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="w-full px-4 sm:px-6 lg:px-8 pt-4 pb-6 sm:pb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
             <div className="lg:col-span-7 flex flex-col gap-5 lg:gap-6">
               <div className="inline-flex items-center self-start px-3.5 py-1.5 bg-champagne-soft border border-champagne-gold rounded-sm">
                 <span className="font-label text-xs font-medium tracking-wide text-light-secondary">
@@ -254,7 +254,7 @@ export default function App() {
                   src={HERO_MEDIA.src}
                   alt={HERO_MEDIA.alt}
                   fallbackTitle="Engineering × Editorial Craft"
-                  className="w-full aspect-[4/3] object-cover rounded-sm"
+                  className="w-full aspect-[4/3] lg:max-h-[360px] object-cover rounded-sm"
                 />
                 <figcaption className="pt-3 mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-light-outline-variant">
                   <span className="font-label text-xs font-medium text-light-on-surface-variant">

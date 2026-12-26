@@ -3,6 +3,8 @@ import {
   ArrowDown,
   ArrowUpRight,
   Database,
+  Download,
+  FileText,
   Globe,
   Layers,
   Menu,
@@ -12,13 +14,19 @@ import {
   X,
 } from 'lucide-react';
 import {
+  CONTACT_INFO,
+  CV_INFO,
+  EDUCATION_ITEMS,
+  EXPERIENCE_ITEMS,
   EXPERTISE_ITEMS,
   HERO_MEDIA,
   PROJECTS,
+  TRAINING_ITEMS,
   type ExpertiseItem,
   type ProjectItem,
 } from './data/portfolio';
 import { ContactSection } from './components/ContactSection';
+import { CvModal } from './components/CvModal';
 import { ProjectModal } from './components/ProjectModal';
 import { SafeImage } from './components/SafeImage';
 
@@ -51,6 +59,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<string>('');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [prefilledProject, setPrefilledProject] = useState<string | null>(null);
+  const [cvModalOpen, setCvModalOpen] = useState(false);
 
   const featuredProjects = PROJECTS.filter((p) => p.featured);
   const visualProjects = PROJECTS.filter((p) => !p.featured && Boolean(p.image));
@@ -213,6 +222,28 @@ export default function App() {
                 >
                   <span>Contact Me</span>
                 </a>
+
+                <div className="flex items-center gap-4 pt-1 sm:pt-0 sm:pl-2">
+                  <button
+                    type="button"
+                    onClick={() => setCvModalOpen(true)}
+                    className="inline-flex items-center gap-1.5 font-label text-sm font-medium text-light-secondary hover:text-light-on-surface transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <FileText className="w-4 h-4" aria-hidden="true" />
+                    <span>View CV</span>
+                  </button>
+                  <span className="text-light-outline-variant" aria-hidden="true">
+                    ·
+                  </span>
+                  <a
+                    href={CV_INFO.url}
+                    download={CV_INFO.downloadName}
+                    className="inline-flex items-center gap-1.5 font-label text-sm font-medium text-light-on-surface-variant hover:text-light-on-surface transition-colors whitespace-nowrap"
+                  >
+                    <Download className="w-4 h-4" aria-hidden="true" />
+                    <span>Download PDF</span>
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -242,39 +273,142 @@ export default function App() {
           id="about"
           className="border-b border-light-outline-variant bg-light-surface-container-low"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-            <div className="lg:col-span-4 flex flex-col gap-2">
-              <span className="font-label text-xs font-medium uppercase tracking-wider text-light-secondary">
-                About Me
-              </span>
-              <h2 className="font-headline text-[26px] leading-[32px] sm:text-[32px] sm:leading-[38px] lg:text-[36px] lg:leading-[44px] font-medium tracking-tight text-light-on-surface">
-                Thoughtful Engineering for Real Business Workflows
-              </h2>
-            </div>
-
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
-              <div className="flex flex-col gap-2.5">
-                <h3 className="font-title text-lg font-semibold text-light-on-surface">
-                  Background &amp; Capabilities
-                </h3>
-                <p className="font-body text-[15px] leading-relaxed text-light-on-surface-variant">
-                  I build end-to-end software systems that solve concrete operational problems—from
-                  transportation and business management platforms to point-of-sale and hospital
-                  operations software. My focus spans responsive frontend interfaces, structured
-                  backend APIs, and relational database design.
-                </p>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-24 flex flex-col gap-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+              <div className="lg:col-span-4 flex flex-col gap-2">
+                <span className="font-label text-xs font-medium uppercase tracking-wider text-light-secondary">
+                  About Me · {CONTACT_INFO.location}
+                </span>
+                <h2 className="font-headline text-[26px] leading-[32px] sm:text-[32px] sm:leading-[38px] lg:text-[36px] lg:leading-[44px] font-medium tracking-tight text-light-on-surface">
+                  Thoughtful Engineering for Real Business Workflows
+                </h2>
               </div>
 
-              <div className="flex flex-col gap-2.5">
-                <h3 className="font-title text-lg font-semibold text-light-on-surface">
-                  Problem-Solving &amp; Goals
+              <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
+                <div className="flex flex-col gap-2.5">
+                  <h3 className="font-title text-lg font-semibold text-light-on-surface">
+                    Background &amp; Capabilities
+                  </h3>
+                  <p className="font-body text-[15px] leading-relaxed text-light-on-surface-variant">
+                    I build end-to-end software systems that solve concrete operational problems—from
+                    transportation and business management platforms to point-of-sale and hospital
+                    operations software. My focus spans responsive frontend interfaces, structured
+                    backend APIs, and relational database design.
+                  </p>
+                </div>
+
+                <div className="flex flex-col gap-2.5">
+                  <h3 className="font-title text-lg font-semibold text-light-on-surface">
+                    Problem-Solving &amp; Goals
+                  </h3>
+                  <p className="font-body text-[15px] leading-relaxed text-light-on-surface-variant">
+                    I approach every project by first understanding how customers and staff actually
+                    interact with a business. My goal is to translate real operational needs into
+                    cohesive, trustworthy digital products that simplify daily workflows, save time,
+                    and strengthen long-term brand value.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Experience, Education & Training from CV */}
+            <div className="pt-10 border-t border-light-outline-variant grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+              <div className="lg:col-span-6 flex flex-col gap-5">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-headline text-2xl font-medium text-light-on-surface">
+                    Experience
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setCvModalOpen(true)}
+                    className="inline-flex items-center gap-1 font-label text-xs font-medium text-light-secondary hover:text-light-on-surface transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Open Full CV</span>
+                  </button>
+                </div>
+
+                <div className="flex flex-col gap-5">
+                  {EXPERIENCE_ITEMS.map((item) => (
+                    <div
+                      key={item.id}
+                      className="p-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm flex flex-col gap-2.5"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h4 className="font-title text-base font-semibold text-light-on-surface">
+                          {item.role}
+                        </h4>
+                        <span className="font-label text-xs font-medium text-light-secondary tabular-nums">
+                          {item.duration}
+                        </span>
+                      </div>
+                      <ul className="flex flex-col gap-1.5 text-sm text-light-on-surface-variant leading-relaxed">
+                        {item.highlights.map((point) => (
+                          <li key={point} className="flex items-start gap-2">
+                            <span
+                              className="mt-2 w-1 h-1 rounded-full bg-champagne-gold shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-6 flex flex-col gap-5">
+                <h3 className="font-headline text-2xl font-medium text-light-on-surface">
+                  Education &amp; Training
                 </h3>
-                <p className="font-body text-[15px] leading-relaxed text-light-on-surface-variant">
-                  I approach every project by first understanding how customers and staff actually
-                  interact with a business. My goal is to translate real operational needs into
-                  cohesive, trustworthy digital products that simplify daily workflows, save time,
-                  and strengthen long-term brand value.
-                </p>
+
+                <div className="flex flex-col gap-4">
+                  <div className="p-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm flex flex-col gap-4">
+                    <span className="font-label text-xs font-medium uppercase tracking-wider text-light-secondary">
+                      Education
+                    </span>
+                    <div className="flex flex-col gap-3.5">
+                      {EDUCATION_ITEMS.map((edu) => (
+                        <div
+                          key={edu.id}
+                          className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-light-outline-variant/60 last:pb-0 last:border-b-0"
+                        >
+                          <div className="flex flex-col">
+                            <span className="font-title text-[15px] font-semibold text-light-on-surface">
+                              {edu.degree}
+                            </span>
+                            <span className="font-body text-sm text-light-on-surface-variant">
+                              {edu.institution}
+                            </span>
+                          </div>
+                          {edu.year && (
+                            <span className="font-label text-xs font-medium text-light-secondary tabular-nums">
+                              {edu.year}
+                            </span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="p-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm flex flex-col gap-3">
+                    <span className="font-label text-xs font-medium uppercase tracking-wider text-light-secondary">
+                      Training &amp; Certifications
+                    </span>
+                    <div className="flex flex-col gap-2">
+                      {TRAINING_ITEMS.map((cert) => (
+                        <div
+                          key={cert.id}
+                          className="flex flex-wrap items-baseline justify-between gap-2 text-sm"
+                        >
+                          <span className="font-medium text-light-on-surface">{cert.title}</span>
+                          <span className="text-light-on-surface-variant">{cert.provider}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -562,6 +696,13 @@ export default function App() {
             <a href="#projects" className="hover:text-dark-secondary transition-colors">
               Projects
             </a>
+            <button
+              type="button"
+              onClick={() => setCvModalOpen(true)}
+              className="hover:text-dark-secondary transition-colors cursor-pointer"
+            >
+              CV
+            </button>
             <a href="#contact" className="hover:text-dark-secondary transition-colors">
               Contact
             </a>
@@ -575,6 +716,9 @@ export default function App() {
         onClose={() => setSelectedProject(null)}
         onRequestDemo={handleRequestDemo}
       />
+
+      {/* CV PDF Preview Modal */}
+      <CvModal open={cvModalOpen} onClose={() => setCvModalOpen(false)} />
     </div>
   );
 }

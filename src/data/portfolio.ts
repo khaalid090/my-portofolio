@@ -27,6 +27,31 @@ export interface ProjectItem {
   liveLabel?: string;
 }
 
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  duration: string;
+  highlights: string[];
+}
+
+export interface EducationItem {
+  id: string;
+  degree: string;
+  institution: string;
+  year?: string;
+}
+
+export interface TrainingItem {
+  id: string;
+  title: string;
+  provider: string;
+}
+
+export const CV_INFO = {
+  url: '/assets/aistudio/Khalid_Abdirizak_Adam_CV_599a7ccd.pdf',
+  downloadName: 'Khalid_Abdirizak_Adam_CV.pdf',
+};
+
 export const HERO_MEDIA = {
   src: '/src/assets/images/hero_editorial_atelier_1798179937723.jpg',
   alt: 'Editorial workspace combining architectural stone, dark laptop, and champagne accents',
@@ -36,6 +61,7 @@ export const CONTACT_INFO = {
   email: 'khalidandmaxamed@gmail.com',
   whatsappDisplay: '+252 63 3051980',
   whatsappDigits: '252633051980',
+  location: 'Hargeisa, Somaliland',
   githubUrl: 'https://github.com/khaalid090',
 };
 
@@ -45,7 +71,7 @@ export const EXPERTISE_ITEMS: ExpertiseItem[] = [
     title: 'Frontend Development',
     description:
       'Interactive, responsive interfaces engineered for speed, clarity, and cross-device consistency.',
-    skills: ['React', 'JavaScript', 'TypeScript'],
+    skills: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React'],
     icon: 'web',
   },
   {
@@ -53,7 +79,7 @@ export const EXPERTISE_ITEMS: ExpertiseItem[] = [
     title: 'Backend Development',
     description:
       'Maintainable server-side logic, business rules, authentication, and operational workflows.',
-    skills: ['Node.js', 'Express', 'PHP', 'Python'],
+    skills: ['Node.js', 'Express.js', 'PHP', 'Python'],
     icon: 'server',
   },
   {
@@ -61,7 +87,7 @@ export const EXPERTISE_ITEMS: ExpertiseItem[] = [
     title: 'Database Architecture',
     description:
       'Relational schema design, data integrity, and reliable query patterns for bookings, inventory, and records.',
-    skills: ['PostgreSQL', 'Supabase'],
+    skills: ['PostgreSQL', 'Supabase', 'Database Design'],
     icon: 'database',
   },
   {
@@ -69,24 +95,74 @@ export const EXPERTISE_ITEMS: ExpertiseItem[] = [
     title: 'UI/UX Implementation',
     description:
       'Translating brand aesthetics into clean typography, intuitive navigation, and mobile-friendly layouts.',
-    skills: ['Design Systems', 'Responsive UI'],
+    skills: ['Responsive Web Design', 'Design Systems', 'Mobile-First UI'],
     icon: 'design',
   },
   {
     id: 'api',
-    title: 'API Development',
+    title: 'API & Authentication',
     description:
-      'Structured REST endpoints, request validation, and third-party service integrations including messaging workflows.',
-    skills: ['REST APIs', 'Integrations'],
+      'Structured REST endpoints, request validation, secure authentication, and third-party service integrations.',
+    skills: ['REST APIs', 'Authentication', 'Integrations'],
     icon: 'api',
   },
   {
     id: 'ai-fullstack',
-    title: 'AI & Full-Stack Delivery',
+    title: 'Engineering & Delivery',
     description:
-      'Connecting frontend, backend, database, and practical AI-assisted workflows into complete, deployable applications.',
-    skills: ['AI Integration', 'Full-Stack Apps'],
+      'Connecting frontend, backend, database, debugging, and practical AI-assisted workflows into deployable apps.',
+    skills: ['Debugging', 'Git', 'GitHub', 'AI Integration'],
     icon: 'layers',
+  },
+];
+
+export const EXPERIENCE_ITEMS: ExperienceItem[] = [
+  {
+    id: 'software-dev',
+    role: 'Software Developer',
+    duration: 'Approximately 2 years',
+    highlights: [
+      'Develop web applications and custom software solutions.',
+      'Implement frontend interfaces, backend functionality, and database integrations.',
+      'Troubleshoot application issues and improve existing features.',
+    ],
+  },
+  {
+    id: 'freelance-dev',
+    role: 'Freelance Software Developer',
+    duration: 'Approximately 1 year',
+    highlights: [
+      'Build websites and tailored software systems based on client requirements.',
+      'Deliver responsive interfaces and integrate practical application features.',
+      'Contribute end-to-end across planning, implementation, and debugging.',
+    ],
+  },
+];
+
+export const EDUCATION_ITEMS: EducationItem[] = [
+  {
+    id: 'bsc-cs',
+    degree: 'BSc in Computer Science and Software Engineering',
+    institution: 'Gollis University',
+    year: '2025',
+  },
+  {
+    id: 'diploma-it',
+    degree: 'Diploma in Information Technology',
+    institution: 'Tisqaad',
+  },
+];
+
+export const TRAINING_ITEMS: TrainingItem[] = [
+  {
+    id: 'cybersecurity',
+    title: 'Cybersecurity Fundamentals',
+    provider: 'Abaarso',
+  },
+  {
+    id: 'web-dev',
+    title: 'Web Development Training',
+    provider: 'Arday Kaab',
   },
 ];
 

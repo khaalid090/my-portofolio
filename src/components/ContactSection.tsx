@@ -4,11 +4,12 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  Download,
   Mail,
   MessageCircle,
   Phone,
 } from 'lucide-react';
-import { CONTACT_INFO } from '../data/portfolio';
+import { CONTACT_INFO, CV_INFO } from '../data/portfolio';
 
 interface ContactSectionProps {
   prefilledProject: string | null;
@@ -197,7 +198,18 @@ export function ContactSection({ prefilledProject, onClearPrefill }: ContactSect
                 <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Direct WhatsApp</span>
               </a>
+              <a
+                href={CV_INFO.url}
+                download={CV_INFO.downloadName}
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm font-label text-xs font-medium text-light-on-surface hover:border-champagne-gold transition-colors duration-150 whitespace-nowrap"
+              >
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Download CV</span>
+              </a>
             </div>
+            <p className="font-body text-xs text-light-on-surface-variant">
+              Based in {CONTACT_INFO.location}
+            </p>
           </div>
         </div>
 

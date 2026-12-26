@@ -280,7 +280,7 @@ export const PROJECTS: ProjectItem[] = [
     approach: 'The workspace offers four compression modes, editable output, token counts, and a word-diff view so users can inspect changes before copying the result.',
     title: 'Tokenizer',
     category: 'AI Prompt Optimization Tool',
-    featured: true,
+    featured: false,
     summary:
       'Prompt compression and token optimization platform built to deliver the same meaning with fewer tokens, featuring four compression modes, side-by-side editable editors, word diff inspection, and a 5-stage optimization pipeline.',
     keyFocus: 'Token efficiency, lossless-to-lossy compression controls, editable output, and cost savings visibility.',
@@ -303,9 +303,12 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'hooyocare',
+    focusTags: ['Maternal health', 'Cycle tracking', 'Multilingual'],
+    challenge: 'Women need a clear way to follow cycle or pregnancy information, find relevant daily guidance, and reach a midwife in their preferred language.',
+    approach: 'HooyoCare brings tracking, daily wellness guidance, and midwife messaging together in a calm mobile interface with Somali, English, and Arabic navigation.',
     title: 'HooyoCare',
     category: 'Maternal & Women’s Health App',
-    featured: false,
+    featured: true,
     summary:
       'Pregnancy and motherhood companion mobile app (Somali, English & Arabic) supporting women with cycle and pregnancy tracking (Safarkaaga), daily phase-specific wellness tips (Fayo-qabka Maanta), and direct midwife chat care.',
     keyFocus: 'Pregnancy & cycle tracking, personalized daily wellness advice, and accessible midwife chat.',

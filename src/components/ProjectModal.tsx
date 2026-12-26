@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useDialogFocus } from './useDialogFocus';
 import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolio';
 import { SafeImage } from './SafeImage';
@@ -10,27 +10,14 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, onClose, onRequestDemo }: ProjectModalProps) {
-  useEffect(() => {
-    if (!project) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
-    };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [project, onClose]);
+  const dialogRef = useDialogFocus(Boolean(project), onClose);
 
   if (!project) return null;
 
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-charcoal-deep/75 backdrop-blur-[2px]"
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
@@ -86,6 +73,18 @@ export function ProjectModal({ project, onClose, onRequestDemo }: ProjectModalPr
         )}
 
         <div className="p-6 sm:p-8 flex flex-col gap-6">
+          {project.challenge && project.approach && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="flex flex-col gap-2">
+                <h3 className="font-title text-sm font-semibold">The challenge</h3>
+                <p className="font-body text-[15px] leading-relaxed text-light-on-surface-variant">{project.challenge}</p>
+              </div>
+              <div className="flex flex-col gap-2">
+                <h3 className="font-title text-sm font-semibold">The approach</h3>
+                <p className="font-body text-[15px] leading-relaxed text-light-on-surface-variant">{project.approach}</p>
+              </div>
+            </div>
+          )}
           <div className="flex flex-col gap-3">
             <h3 className="font-title text-sm font-semibold text-light-on-surface">
               Project Overview
@@ -95,10 +94,19 @@ export function ProjectModal({ project, onClose, onRequestDemo }: ProjectModalPr
             </p>
           </div>
 
+          {project.technologies?.length ? (
+            <div className="flex flex-col gap-2">
+              <h3 className="font-title text-sm font-semibold">Technologies</h3>
+              <div className="flex flex-wrap gap-2">
+                {project.technologies.map((technology) => <span key={technology} className="project-tag">{technology}</span>)}
+              </div>
+            </div>
+          ) : null}
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-light-outline-variant">
             <div className="p-4 bg-light-surface-container-low border border-light-outline-variant rounded-sm flex flex-col gap-1.5">
               <span className="font-label text-xs font-medium text-light-secondary">
-                Key Focus
+                Project Focus
               </span>
               <p className="font-body text-sm text-light-on-surface leading-relaxed">
                 {project.keyFocus}
@@ -136,7 +144,7 @@ export function ProjectModal({ project, onClose, onRequestDemo }: ProjectModalPr
 
           <div className="p-4 bg-champagne-soft/70 border border-champagne-gold/60 rounded-sm">
             <p className="font-body text-sm text-light-on-surface leading-relaxed">
-              <span className="font-semibold text-light-secondary">System Note: </span>
+              <span className="font-semibold text-light-secondary">Architecture: </span>
               {project.architectureNote}
             </p>
           </div>

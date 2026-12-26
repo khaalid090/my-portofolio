@@ -1,3 +1,7 @@
+import heroImage from '../assets/images/hero_editorial_atelier_1798179937723.jpg';
+import gogadiidImage from '../assets/images/project_gogadiid_1798179938468.jpg';
+import gaabsheImage from '../assets/images/project_gaabshe_1798179937910.jpg';
+
 export interface ExpertiseItem {
   id: string;
   title: string;
@@ -25,6 +29,11 @@ export interface ProjectItem {
   metaLine: string;
   liveUrl?: string;
   liveLabel?: string;
+  technologies?: string[];
+  illustrativePreview?: boolean;
+  focusTags?: string[];
+  challenge?: string;
+  approach?: string;
 }
 
 export interface ExperienceItem {
@@ -53,7 +62,7 @@ export const CV_INFO = {
 };
 
 export const HERO_MEDIA = {
-  src: '/src/assets/images/hero_editorial_atelier_1798179937723.jpg',
+  src: heroImage,
   alt: 'Editorial workspace combining architectural stone, dark laptop, and champagne accents',
 };
 
@@ -171,12 +180,13 @@ export const PROJECTS: ProjectItem[] = [
     id: 'gogadiid',
     title: 'GoGadiid',
     category: 'Transport & Vehicle Platform',
-    featured: true,
+    featured: false,
+    illustrativePreview: true,
     summary:
       'A transportation and vehicle services platform designed to organize vehicle listings, service access, and customer coordination in one clear digital experience.',
     keyFocus: 'Service discovery, structured vehicle workflows, and user-friendly navigation.',
     contribution: 'End-to-end software design and platform implementation.',
-    image: '/src/assets/images/project_gogadiid_1798179938468.jpg',
+    image: gogadiidImage,
     imageAlt: 'GoGadiid transportation and vehicle services platform mockup',
     capabilities: [
       'Structured vehicle listing and availability catalog',
@@ -192,12 +202,13 @@ export const PROJECTS: ProjectItem[] = [
     id: 'gaabshe',
     title: 'Gaabshe',
     category: 'Business Management System',
-    featured: true,
+    featured: false,
+    illustrativePreview: true,
     summary:
       'A business management system built to centralize daily operations, structured record-keeping, and administrative visibility for growing teams.',
     keyFocus: 'Operational clarity, structured data management, and reliable workflows.',
     contribution: 'System architecture, interface implementation, and workflow logic.',
-    image: '/src/assets/images/project_gaabshe_1798179937910.jpg',
+    image: gaabsheImage,
     imageAlt: 'Gaabshe business management system mockup',
     capabilities: [
       'Centralized overview dashboard for daily operational status',
@@ -211,9 +222,12 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'ibiye-pos',
+    focusTags: ['Point of sale', 'Inventory', 'Dual currency'],
+    challenge: 'Shopkeepers need to handle sales, stock, expenses, and customer credit while tracking amounts in USD and Sl.Sh.',
+    approach: 'The mobile dashboard brings sales, inventory, clients, and Dayn into quick actions, with financial summaries and low-stock alerts visible alongside them.',
     title: 'Ibiye POS',
     category: 'Mobile Retail & Point of Sale',
-    featured: false,
+    featured: true,
     summary:
       'Mobile-first point-of-sale app managing sales transactions, dual-currency income and expense totals (USD & Sl.Sh), low stock alerts, inventory, clients, and customer debt tracking (Dayn).',
     keyFocus: 'Fast mobile checkout, low-stock restock alerts, dual-currency tracking, and Dayn (debt) management.',
@@ -232,7 +246,7 @@ export const PROJECTS: ProjectItem[] = [
       'Designed as a clean mobile-first retail companion so shopkeepers can check balances, handle sales, monitor stock, and track customer credit from one thumb-friendly dashboard.',
     metaLine: 'Sales · Inventory · USD / Sl.Sh · Dayn · Alerts',
     liveUrl: 'https://play.google.com/store/search?q=iBiye%20POS&c=apps',
-    liveLabel: 'Google Play Store',
+    liveLabel: 'Search Google Play',
   },
   {
     id: 'hospital-management',
@@ -261,9 +275,12 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'tokenizer',
+    focusTags: ['Prompt compression', 'Word diff', 'Developer tools'],
+    challenge: 'Long prompts can increase token usage, while aggressive compression can remove important instructions.',
+    approach: 'The workspace offers four compression modes, editable output, token counts, and a word-diff view so users can inspect changes before copying the result.',
     title: 'Tokenizer',
     category: 'AI Prompt Optimization Tool',
-    featured: false,
+    featured: true,
     summary:
       'Prompt compression and token optimization platform built to deliver the same meaning with fewer tokens, featuring four compression modes, side-by-side editable editors, word diff inspection, and a 5-stage optimization pipeline.',
     keyFocus: 'Token efficiency, lossless-to-lossy compression controls, editable output, and cost savings visibility.',
@@ -307,10 +324,11 @@ export const PROJECTS: ProjectItem[] = [
       'Designed specifically for women and mothers with calm, reassuring visual hierarchy, Somali/English/Arabic localization, and direct pathways between tracking data and midwife support.',
     metaLine: 'Maternal Health · Cycle Tracking · Midwife Chat · SO / EN / AR',
     liveUrl: 'https://play.google.com/store/search?q=HooyoCare&c=apps',
-    liveLabel: 'Google Play Store',
+    liveLabel: 'Search Google Play',
   },
   {
     id: 'ilaali',
+    technologies: ['TypeScript'],
     title: 'Ilaali',
     category: 'Software Project',
     featured: false,

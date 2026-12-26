@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useDialogFocus } from './useDialogFocus';
 import { Download, ExternalLink, X } from 'lucide-react';
 import { CV_INFO } from '../data/portfolio';
 
@@ -8,27 +8,14 @@ interface CvModalProps {
 }
 
 export function CvModal({ open, onClose }: CvModalProps) {
-  useEffect(() => {
-    if (!open) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
-    };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [open, onClose]);
+  const dialogRef = useDialogFocus(open, onClose);
 
   if (!open) return null;
 
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-charcoal-deep/80 backdrop-blur-[2px]"
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="cv-modal-title"

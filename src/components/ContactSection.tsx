@@ -315,7 +315,7 @@ export function ContactSection({ prefilledProject, onClearPrefill }: ContactSect
                 </span>
               ) : (
                 <span className="font-body text-xs text-light-on-surface-variant">
-                  Direct reply via email or WhatsApp
+                  Prepare your message, then choose email or WhatsApp.
                 </span>
               )}
 
@@ -323,7 +323,7 @@ export function ContactSection({ prefilledProject, onClearPrefill }: ContactSect
                 type="submit"
                 className="ml-auto shrink-0 inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-light-primary text-light-on-primary rounded-sm border border-light-primary font-label text-sm font-medium hover:bg-light-primary-container transition-colors duration-150 cursor-pointer whitespace-nowrap"
               >
-                <span>Send Inquiry</span>
+                <span>Prepare Inquiry</span>
               </button>
             </div>
           </form>

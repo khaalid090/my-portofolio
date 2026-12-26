@@ -99,3 +99,33 @@
     transition-duration: 0.01ms !important;
   }
 }
+.brand-mark {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #c5a059;
+  border-radius: 0.3rem;
+  background: #1e1e1c;
+  color: #f5efe3;
+  font-family: "Faustina", Georgia, serif;
+  font-size: 0.95rem;
+  letter-spacing: -0.06em;
+}
+
+.project-tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #c7c7bf;
+  border-radius: 999px;
+  background: #f6f3ee;
+  color: #775a19;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+section[id] {
+  scroll-margin-top: 6rem;
+}

@@ -31,9 +31,9 @@ import { ProjectModal } from './components/ProjectModal';
 import { SafeImage } from './components/SafeImage';
 
 const NAV_LINKS = [
+  { id: 'projects', label: 'Projects' },
   { id: 'about', label: 'About' },
   { id: 'expertise', label: 'Expertise' },
-  { id: 'projects', label: 'Projects' },
 ];
 
 function ExpertiseIcon({ icon }: { icon: ExpertiseItem['icon'] }) {
@@ -99,14 +99,15 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body">
       {/* Top Navigation */}
       <header className="sticky top-0 z-30 bg-light-surface/95 backdrop-blur-xs border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-2 sm:gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <a
             href="#top"
             onClick={() => setMobileMenuOpen(false)}
-            className="font-headline text-lg sm:text-[22px] font-medium tracking-tight text-light-on-surface whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2.5 font-headline text-lg sm:text-[22px] font-medium tracking-tight text-light-on-surface whitespace-nowrap shrink-0"
           >
-            Khalid Abdirizak Adam
+            <span className="brand-mark" aria-hidden="true">KA</span>
+            <span>Khalid Abdirizak Adam</span>
           </a>
 
           {/* Zone 2: Concise single-line navigation links */}
@@ -198,7 +199,7 @@ export default function App() {
               </div>
 
               <h1 className="font-display text-[34px] leading-[40px] sm:text-[44px] sm:leading-[50px] lg:text-[56px] lg:leading-[62px] font-semibold tracking-tight text-light-on-surface">
-                Building Digital Experiences That Turn Ideas Into Impact.
+                Full-Stack Software for Real Business Workflows.
               </h1>
 
               <p className="font-body text-[15px] sm:text-[17px] leading-relaxed text-light-on-surface-variant max-w-prose">
@@ -265,6 +266,221 @@ export default function App() {
                 </figcaption>
               </figure>
             </div>
+          </div>
+        </section>
+
+        {/* 4. FEATURED PROJECTS */}
+        <section
+          id="projects"
+          className="border-b border-light-outline-variant bg-light-surface-container-low"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-24 flex flex-col gap-8 lg:gap-10">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-light-outline-variant pb-6">
+              <div className="flex flex-col gap-1.5">
+                <span className="font-label text-xs font-medium uppercase tracking-wider text-light-secondary">
+                  Selected Work
+                </span>
+                <h2 className="font-headline text-[26px] leading-[32px] sm:text-[32px] sm:leading-[38px] lg:text-[36px] lg:leading-[44px] font-medium tracking-tight text-light-on-surface">
+                  Featured Projects
+                </h2>
+              </div>
+              <p className="font-body text-[15px] leading-relaxed text-light-on-surface-variant max-w-md">
+                Real software systems built to solve operational, commercial, and service-delivery
+                challenges. Select any project for a walkthrough.
+              </p>
+            </div>
+
+            {/* Top 2 Featured Case Studies */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+              {featuredProjects.map((project) => (
+                <article
+                  key={project.id}
+                  onClick={() => setSelectedProject(project)}
+                  onKeyDown={(e) => {
+                    if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault();
+                      setSelectedProject(project);
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Open walkthrough for ${project.title}`}
+                  className="group h-full bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col justify-between hover:border-champagne-gold transition-colors duration-150 cursor-pointer"
+                >
+                  <div className="flex flex-col">
+                    {project.image && (
+                      <div className="overflow-hidden border-b border-light-outline-variant bg-light-surface-container">
+                        <SafeImage
+                          src={project.image}
+                          alt={project.imageAlt ?? project.title}
+                          fallbackTitle={project.title}
+                          className={project.imageFit === 'full' ? "w-full h-64 sm:h-80 object-contain" : "w-full aspect-video object-cover transition-transform duration-300 group-hover:scale-[1.02]"}
+                        />
+                      </div>
+                    )}
+                    <div className="p-6 flex flex-col gap-4">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 className="font-headline text-[26px] leading-8 font-medium text-light-on-surface">
+                          {project.title}
+                        </h3>
+                        <span className="font-label text-xs font-medium text-light-secondary">
+                          {project.category}
+                        </span>
+                      </div>
+                      <p className="font-body text-[15px] leading-relaxed text-light-on-surface-variant">
+                        {project.summary}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {(project.focusTags ?? [project.category]).map((tag) => (
+                          <span key={tag} className="project-tag">{tag}</span>
+                        ))}
+                      </div>
+                      <div className="flex flex-col gap-1.5 pt-3 border-t border-light-outline-variant">
+                        <span className="font-label text-xs font-medium text-light-on-surface">
+                          Key Focus: {project.keyFocus}
+                        </span>
+                        <span className="font-body text-[13px] text-light-on-surface-variant">
+                          Contribution: {project.contribution}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <footer className="px-6 py-4 bg-light-surface-container border-t border-light-outline-variant flex items-center justify-between gap-4">
+                    <span className="font-label text-xs text-light-on-surface-variant">
+                      {project.metaLine}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-label text-sm font-medium text-light-on-surface group-hover:text-light-secondary transition-colors duration-150 whitespace-nowrap">
+                      <span>View Walkthrough</span>
+                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                  </footer>
+                </article>
+              ))}
+            </div>
+
+            {/* Additional Verified Projects with Screenshots */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+              {visualProjects.map((project) => (
+                <article
+                  key={project.id}
+                  onClick={() => setSelectedProject(project)}
+                  onKeyDown={(e) => {
+                    if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault();
+                      setSelectedProject(project);
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Open details for ${project.title}`}
+                  className="group h-full bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col justify-between hover:border-champagne-gold transition-colors duration-150 cursor-pointer"
+                >
+                  <div className="flex flex-col">
+                    {project.image && (
+                      <div
+                        className={`overflow-hidden border-b border-light-outline-variant ${
+                          project.imageBgClass ?? 'bg-light-surface-container'
+                        }`}
+                      >
+                        <SafeImage
+                          src={project.image}
+                          alt={project.imageAlt ?? project.title}
+                          fallbackTitle={project.title}
+                          className={`w-full h-56 object-cover ${
+                            project.imageFocus
+                              ? project.imageFocus
+                              : project.imagePosition === 'top'
+                              ? 'object-top'
+                              : project.imagePosition === 'middle'
+                              ? 'object-[center_48%]'
+                              : 'object-center'
+                          } transition-transform duration-300 group-hover:scale-[1.03]`}
+                        />
+                      </div>
+                    )}
+                    <div className="p-6 flex flex-col gap-2">
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="font-headline text-[22px] leading-7 font-medium text-light-on-surface">
+                          {project.title}
+                        </h3>
+                        <ArrowUpRight
+                          className="w-4 h-4 text-light-on-surface-variant group-hover:text-light-secondary shrink-0 mt-1 transition-colors"
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <span className="font-label text-xs font-medium text-light-secondary">{project.category}</span>
+                      {project.illustrativePreview && <span className="font-label text-xs text-light-on-surface-variant">Illustrative preview</span>}
+                      <p className="font-body text-[15px] leading-relaxed text-light-on-surface-variant">
+                        {project.summary}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="px-6 py-3.5 border-t border-light-outline-variant bg-light-surface-container flex items-center justify-between gap-3">
+                    <span className="font-label text-xs font-medium text-light-on-surface-variant truncate">
+                      {project.metaLine}
+                    </span>
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="shrink-0 inline-flex items-center gap-1 font-label text-xs font-semibold text-light-secondary hover:text-light-on-surface transition-colors whitespace-nowrap"
+                      >
+                        <span>{project.liveLabel ?? 'Open Link'}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {/* Additional Text-Focused Software Projects */}
+            {compactProjects.length > 0 && (
+              <div className="grid grid-cols-1 gap-5">
+                {compactProjects.map((project) => (
+                  <article
+                    key={project.id}
+                    onClick={() => setSelectedProject(project)}
+                    onKeyDown={(e) => {
+                      if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
+                        setSelectedProject(project);
+                      }
+                    }}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Open details for ${project.title}`}
+                    className="group bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-champagne-gold transition-colors duration-150 cursor-pointer"
+                  >
+                    <div className="flex flex-col gap-1.5 max-w-2xl">
+                      <div className="flex flex-wrap items-baseline gap-2.5">
+                        <h3 className="font-headline text-[22px] leading-7 font-medium text-light-on-surface">
+                          {project.title}
+                        </h3>
+                        <span className="font-label text-xs font-medium text-light-secondary">
+                          {project.category}
+                        </span>
+                      </div>
+                      <p className="font-body text-[14px] leading-relaxed text-light-on-surface-variant">
+                        {project.summary}
+                      </p>
+                    </div>
+                    <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-light-outline-variant">
+                      <span className="font-label text-xs text-light-on-surface-variant">
+                        {project.metaLine}
+                      </span>
+                      <span className="inline-flex items-center gap-1 font-label text-sm font-medium text-light-on-surface group-hover:text-light-secondary transition-colors whitespace-nowrap">
+                        <span>Details</span>
+                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
@@ -456,214 +672,6 @@ export default function App() {
                 </article>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* 4. FEATURED PROJECTS */}
-        <section
-          id="projects"
-          className="border-b border-light-outline-variant bg-light-surface-container-low"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-24 flex flex-col gap-8 lg:gap-10">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-light-outline-variant pb-6">
-              <div className="flex flex-col gap-1.5">
-                <span className="font-label text-xs font-medium uppercase tracking-wider text-light-secondary">
-                  Selected Work
-                </span>
-                <h2 className="font-headline text-[26px] leading-[32px] sm:text-[32px] sm:leading-[38px] lg:text-[36px] lg:leading-[44px] font-medium tracking-tight text-light-on-surface">
-                  Featured Projects
-                </h2>
-              </div>
-              <p className="font-body text-[15px] leading-relaxed text-light-on-surface-variant max-w-md">
-                Real software systems built to solve operational, commercial, and service-delivery
-                challenges. Select any project for a walkthrough.
-              </p>
-            </div>
-
-            {/* Top 2 Featured Case Studies */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-              {featuredProjects.map((project) => (
-                <article
-                  key={project.id}
-                  onClick={() => setSelectedProject(project)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setSelectedProject(project);
-                    }
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Open walkthrough for ${project.title}`}
-                  className="group h-full bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col justify-between hover:border-champagne-gold transition-colors duration-150 cursor-pointer"
-                >
-                  <div className="flex flex-col">
-                    {project.image && (
-                      <div className="overflow-hidden border-b border-light-outline-variant bg-light-surface-container">
-                        <SafeImage
-                          src={project.image}
-                          alt={project.imageAlt ?? project.title}
-                          fallbackTitle={project.title}
-                          className="w-full aspect-video object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                        />
-                      </div>
-                    )}
-                    <div className="p-6 flex flex-col gap-4">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h3 className="font-headline text-[26px] leading-8 font-medium text-light-on-surface">
-                          {project.title}
-                        </h3>
-                        <span className="font-label text-xs font-medium text-light-secondary">
-                          {project.category}
-                        </span>
-                      </div>
-                      <p className="font-body text-[15px] leading-relaxed text-light-on-surface-variant">
-                        {project.summary}
-                      </p>
-                      <div className="flex flex-col gap-1.5 pt-3 border-t border-light-outline-variant">
-                        <span className="font-label text-xs font-medium text-light-on-surface">
-                          Key Focus: {project.keyFocus}
-                        </span>
-                        <span className="font-body text-[13px] text-light-on-surface-variant">
-                          Contribution: {project.contribution}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <footer className="px-6 py-4 bg-light-surface-container border-t border-light-outline-variant flex items-center justify-between gap-4">
-                    <span className="font-label text-xs text-light-on-surface-variant">
-                      {project.metaLine}
-                    </span>
-                    <span className="inline-flex items-center gap-1 font-label text-sm font-medium text-light-on-surface group-hover:text-light-secondary transition-colors duration-150 whitespace-nowrap">
-                      <span>View Walkthrough</span>
-                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                    </span>
-                  </footer>
-                </article>
-              ))}
-            </div>
-
-            {/* Additional Verified Projects with Screenshots */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-              {visualProjects.map((project) => (
-                <article
-                  key={project.id}
-                  onClick={() => setSelectedProject(project)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setSelectedProject(project);
-                    }
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Open details for ${project.title}`}
-                  className="group h-full bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col justify-between hover:border-champagne-gold transition-colors duration-150 cursor-pointer"
-                >
-                  <div className="flex flex-col">
-                    {project.image && (
-                      <div
-                        className={`overflow-hidden border-b border-light-outline-variant ${
-                          project.imageBgClass ?? 'bg-light-surface-container'
-                        }`}
-                      >
-                        <SafeImage
-                          src={project.image}
-                          alt={project.imageAlt ?? project.title}
-                          fallbackTitle={project.title}
-                          className={`w-full h-56 object-cover ${
-                            project.imageFocus
-                              ? project.imageFocus
-                              : project.imagePosition === 'top'
-                              ? 'object-top'
-                              : project.imagePosition === 'middle'
-                              ? 'object-[center_48%]'
-                              : 'object-center'
-                          } transition-transform duration-300 group-hover:scale-[1.03]`}
-                        />
-                      </div>
-                    )}
-                    <div className="p-6 flex flex-col gap-2">
-                      <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-headline text-[22px] leading-7 font-medium text-light-on-surface">
-                          {project.title}
-                        </h3>
-                        <ArrowUpRight
-                          className="w-4 h-4 text-light-on-surface-variant group-hover:text-light-secondary shrink-0 mt-1 transition-colors"
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <p className="font-body text-[13px] leading-relaxed text-light-on-surface-variant">
-                        {project.summary}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="px-6 py-3.5 border-t border-light-outline-variant bg-light-surface-container flex items-center justify-between gap-3">
-                    <span className="font-label text-xs font-medium text-light-on-surface-variant truncate">
-                      {project.metaLine}
-                    </span>
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="shrink-0 inline-flex items-center gap-1 font-label text-xs font-semibold text-light-secondary hover:text-light-on-surface transition-colors whitespace-nowrap"
-                      >
-                        <span>{project.liveLabel ?? 'Open Link'}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            {/* Additional Text-Focused Software Projects */}
-            {compactProjects.length > 0 && (
-              <div className="grid grid-cols-1 gap-5">
-                {compactProjects.map((project) => (
-                  <article
-                    key={project.id}
-                    onClick={() => setSelectedProject(project)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setSelectedProject(project);
-                      }
-                    }}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Open details for ${project.title}`}
-                    className="group bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-champagne-gold transition-colors duration-150 cursor-pointer"
-                  >
-                    <div className="flex flex-col gap-1.5 max-w-2xl">
-                      <div className="flex flex-wrap items-baseline gap-2.5">
-                        <h3 className="font-headline text-[22px] leading-7 font-medium text-light-on-surface">
-                          {project.title}
-                        </h3>
-                        <span className="font-label text-xs font-medium text-light-secondary">
-                          {project.category}
-                        </span>
-                      </div>
-                      <p className="font-body text-[14px] leading-relaxed text-light-on-surface-variant">
-                        {project.summary}
-                      </p>
-                    </div>
-                    <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-light-outline-variant">
-                      <span className="font-label text-xs text-light-on-surface-variant">
-                        {project.metaLine}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-label text-sm font-medium text-light-on-surface group-hover:text-light-secondary transition-colors whitespace-nowrap">
-                        <span>Details</span>
-                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                      </span>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
           </div>
         </section>
 

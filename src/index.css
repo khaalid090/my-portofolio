@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-champagne-gold: #c5a059;
+  --color-champagne-soft: #f5efe3;
+  --color-charcoal-deep: #1e1e1c;
+
+  --color-light-primary: #040404;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #1e1e1c;
+  --color-light-on-primary-container: #f3f0eb;
+  --color-light-secondary: #775a19;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #fed488;
+  --color-light-on-secondary-container: #412d00;
+  --color-light-tertiary: #31302e;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #e5e2dd;
+  --color-light-on-tertiary-container: #1c1c19;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+  --color-light-background: #fcf9f4;
+  --color-light-on-background: #1c1c19;
+  --color-light-surface: #fcf9f4;
+  --color-light-surface-dim: #dcdad5;
+  --color-light-surface-bright: #fcf9f4;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f6f3ee;
+  --color-light-surface-container: #f0ede9;
+  --color-light-surface-container-high: #ebe8e3;
+  --color-light-surface-container-highest: #e5e2dd;
+  --color-light-on-surface: #1c1c19;
+  --color-light-surface-variant: #e4e3da;
+  --color-light-on-surface-variant: #464741;
+  --color-light-outline: #777771;
+  --color-light-outline-variant: #c7c7bf;
+
+  --color-dark-primary: #c8c6c3;
+  --color-dark-on-primary: #31302e;
+  --color-dark-primary-container: #1e1e1c;
+  --color-dark-on-primary-container: #e5e2dd;
+  --color-dark-secondary: #e9c176;
+  --color-dark-on-secondary: #412d00;
+  --color-dark-secondary-container: #604403;
+  --color-dark-on-secondary-container: #ffefd7;
+  --color-dark-on-surface: #e5e2dd;
+  --color-dark-on-surface-variant: #c7c7bf;
+  --color-dark-outline-variant: #464741;
+
+  --font-display: "Faustina", Georgia, serif;
+  --font-headline: "Faustina", Georgia, serif;
+  --font-title: "Instrument Sans", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-label: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-sm: 48px;
+  --spacing-section-md: 64px;
+  --spacing-section-lg: 96px;
+}
+
+@layer base {
+  html {
+    background-color: #fcf9f4;
+    color: #1c1c19;
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c5a059;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

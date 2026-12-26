@@ -99,7 +99,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body">
       {/* Top Navigation */}
       <header className="sticky top-0 z-30 bg-light-surface/95 backdrop-blur-xs border-b border-light-outline-variant">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-2 sm:gap-8">
+        <div className="w-full px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-2 sm:gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <a
             href="#top"
@@ -190,7 +190,7 @@ export default function App() {
       <main id="top" className="flex-1">
         {/* 1. HERO SECTION */}
         <section className="border-b border-light-outline-variant bg-light-surface">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-7 flex flex-col gap-5 lg:gap-6">
               <div className="inline-flex items-center self-start px-3.5 py-1.5 bg-champagne-soft border border-champagne-gold rounded-sm">
                 <span className="font-label text-xs font-medium tracking-wide text-light-secondary">
@@ -274,7 +274,7 @@ export default function App() {
           id="projects"
           className="border-b border-light-outline-variant bg-light-surface-container-low"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-24 flex flex-col gap-8 lg:gap-10">
+          <div className="w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-24 flex flex-col gap-8 lg:gap-10">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-light-outline-variant pb-6">
               <div className="flex flex-col gap-1.5">
                 <span className="font-label text-xs font-medium uppercase tracking-wider text-light-secondary">
@@ -489,7 +489,7 @@ export default function App() {
           id="about"
           className="border-b border-light-outline-variant bg-light-surface-container-low"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-24 flex flex-col gap-12">
+          <div className="w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-24 flex flex-col gap-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
               <div className="lg:col-span-4 flex flex-col gap-2">
                 <span className="font-label text-xs font-medium uppercase tracking-wider text-light-secondary">
@@ -632,7 +632,7 @@ export default function App() {
 
         {/* 3. TECHNICAL EXPERTISE */}
         <section id="expertise" className="border-b border-light-outline-variant bg-light-surface">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-24 flex flex-col gap-8 lg:gap-10">
+          <div className="w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-24 flex flex-col gap-8 lg:gap-10">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-light-outline-variant pb-6">
               <div className="flex flex-col gap-1.5">
                 <span className="font-label text-xs font-medium uppercase tracking-wider text-light-secondary">
@@ -684,7 +684,7 @@ export default function App() {
 
       {/* 8. FOOTER */}
       <footer className="bg-charcoal-deep text-light-on-primary-container border-t border-dark-outline-variant">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="w-full px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex flex-col gap-1">
             <span className="font-headline text-lg font-medium text-light-on-primary-container">
               Khalid Abdirizak Adam

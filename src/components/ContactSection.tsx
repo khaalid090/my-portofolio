@@ -88,7 +88,7 @@ export function ContactSection({ prefilledProject, onClearPrefill }: ContactSect
 
   return (
     <section id="contact" className="bg-light-surface">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         {/* Direct Details Column */}
         <div className="lg:col-span-5 flex flex-col gap-6">
           <div className="flex flex-col gap-2">

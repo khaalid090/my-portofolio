@@ -314,7 +314,7 @@ export default function App() {
                           src={project.image}
                           alt={project.imageAlt ?? project.title}
                           fallbackTitle={project.title}
-                          className={project.imageFit === 'full' ? "w-full h-64 sm:h-80 object-contain" : "w-full aspect-video object-cover transition-transform duration-300 group-hover:scale-[1.02]"}
+                          className={project.imageFit === 'full' ? "w-full aspect-video object-cover object-[center_25%]" : "w-full aspect-video object-cover transition-transform duration-300 group-hover:scale-[1.02]"}
                         />
                       </div>
                     )}
